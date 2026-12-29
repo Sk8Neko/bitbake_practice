@@ -1,0 +1,55 @@
+# Jetson Nano用Bitbake local.conf設定サンプル
+
+#
+# This file is your local configuration file and is where all local user settings
+# are placed. The comments in this file give some example values for the options.
+#
+# The following lines set the MACHINE, DISTRO, and EXTRA_IMAGE_FEATURES, and also keep
+# track of what changes you've made to this file. If you change the MACHINE, DISTRO or
+# EXTRA_IMAGE_FEATURES, change the examples below, or at least update LOCALCONF_VERSION
+# so that this file will be regenerated (if jessie complains).
+#
+
+DISTRO ?= "poky"
+MACHINE ?= "jetson-nano"
+LOCALCONF_VERSION = "2"
+
+# Package Management and Image Features
+PACKAGE_CLASSES ?= "package_deb"
+EXTRA_IMAGE_FEATURES = "debug-tweaks ssh-server-openssh"
+
+# ダウンロードディレクトリ（ホスト側と共有）
+DL_DIR = "/home/bitbake/downloads"
+
+# State Cache Directory（並列ビルド高速化）
+SSTATE_DIR = "/home/bitbake/sstate-cache"
+
+# 並列ビルドスレッド数
+# CPU コア数に合わせて調整（4コア推奨）
+BB_NUMBER_THREADS ?= "4"
+PARALLEL_MAKE ?= "-j 4"
+
+# Network/Proxy設定（必要に応じて）
+# INHERIT += "rm_work"
+
+# デバッグシンボル設定
+# INHIBIT_PACKAGE_STRIP = "1"
+# INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+
+# ユーザー認証情報（イメージに含める）
+EXTRA_USERS_PARAMS = "useradd -P ubuntu ubuntu;"
+
+# ローカルバージョン（オプション）
+# LOCALVERSION = "-jetson-nano"
+
+# プロキシ設定（必要な場合）
+# http_proxy = "http://proxy.example.com:8080"
+# https_proxy = "https://proxy.example.com:8080"
+# ftp_proxy = "http://proxy.example.com:8080"
+# no_proxy = "*.example.com,127.0.0.1"
+
+# 警告を無効化（開発用、本番は控える）
+# WARN_QA:remove = "unknown-configure-option"
+
+# CUDA対応（NVIDIA Jetson用）
+NVIDIA_TEGRA_ENABLE_CUDA ?= "1"

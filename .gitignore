@@ -1,0 +1,36 @@
+# Build artifacts
+build/tmp/
+build/cache/
+*.lock*
+.bitbake*
+
+# Large package caches
+downloads/
+sstate-cache/
+
+# Temporary files
+*.pyc
+__pycache__/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Session files
+*.log
+bitbake-cookerdaemon.log
+
+# Python
+*.egg-info/
+dist/
+build/
+
+# OS
+.AppleDouble
+.LSOverride
+Thumbs.db

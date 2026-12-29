@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  bitbake:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bitbake-jetson-nano
+    image: bitbake-jetson-nano:latest
+    volumes:
+      # ビルドディレクトリ（永続化）
+      - ./build:/home/bitbake/build
+      # Pokyソースコード（永続化）
+      - ./poky:/home/bitbake/poky
+      # DL_DIR（ダウンロードキャッシュ、永続化）
+      - ./downloads:/home/bitbake/downloads
+      # SSTATE_DIR（state cache、永続化）
+      - ./sstate-cache:/home/bitbake/sstate-cache
+    environment:
+      - BITBAKE_ENV_EXTRAWHITELIST="http_proxy https_proxy ftp_proxy ftps_proxy all_proxy ALL_PROXY no_proxy NO_PROXY"
+      - http_proxy=${http_proxy}
+      - https_proxy=${https_proxy}
+      - ftp_proxy=${ftp_proxy}
+      - no_proxy=${no_proxy}
+    # エンタープライズプロキシ設定が必要な場合は以下を有効化
+    # environment:
+    #   http_proxy: "http://proxy:port"
+    #   https_proxy: "http://proxy:port"
+    stdin_open: true
+    tty: true
+    working_dir: /home/bitbake/build
